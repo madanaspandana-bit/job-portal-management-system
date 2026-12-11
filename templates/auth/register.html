@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Candidate Registration | CareerBridge{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="jp-card p-4 p-md-5">
+          <div class="text-center mb-4">
+            <div class="jp-stat-icon bg-soft-primary mx-auto mb-2"><i class="bi bi-person-plus-fill"></i></div>
+            <h1 class="h3 fw-bold mb-1">Create Candidate Account</h1>
+            <p class="text-muted small">Register to apply for jobs and track your application progress</p>
+          </div>
+
+          <form method="POST" action="{{ url_for('auth.register') }}" class="needs-validation" novalidate>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="full_name" class="form-label small fw-semibold">Full Name *</label>
+                <input type="text" id="full_name" name="full_name" required minlength="2" maxlength="120"
+                  value="{{ form_data.get('full_name', '') }}"
+                  class="form-control {% if errors.full_name %}is-invalid{% endif %}" placeholder="e.g. Madana Spandana">
+                <div class="invalid-feedback">{{ errors.get('full_name', 'Please enter your full name.') }}</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="email" class="form-label small fw-semibold">Email Address *</label>
+                <input type="email" id="email" name="email" required maxlength="150"
+                  value="{{ form_data.get('email', '') }}"
+                  class="form-control {% if errors.email %}is-invalid{% endif %}" placeholder="you@example.com">
+                <div class="invalid-feedback">{{ errors.get('email', 'Please provide a valid email.') }}</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="phone" class="form-label small fw-semibold">Phone Number</label>
+                <input type="text" id="phone" name="phone"
+                  value="{{ form_data.get('phone', '') }}"
+                  class="form-control {% if errors.phone %}is-invalid{% endif %}" placeholder="e.g. 9063293736">
+                <div class="invalid-feedback">{{ errors.get('phone', 'Enter a valid phone number.') }}</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="location" class="form-label small fw-semibold">Location</label>
+                <input type="text" id="location" name="location"
+                  value="{{ form_data.get('location', '') }}"
+                  class="form-control" placeholder="e.g. Hyderabad">
+              </div>
+
+              <div class="col-md-6">
+                <label for="education" class="form-label small fw-semibold">Education</label>
+                <input type="text" id="education" name="education"
+                  value="{{ form_data.get('education', '') }}"
+                  class="form-control" placeholder="e.g. B.Com (Computer), 2026">
+              </div>
+
+              <div class="col-md-6">
+                <label for="experience_level" class="form-label small fw-semibold">Experience Level</label>
+                <select id="experience_level" name="experience_level" class="form-select">
+                  {% for level in ['Fresher', '0-1 Years', '1-3 Years', '3+ Years'] %}
+                    <option value="{{ level }}" {% if form_data.get('experience_level') == level %}selected{% endif %}>{{ level }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label for="skills" class="form-label small fw-semibold">Key Skills</label>
+                <input type="text" id="skills" name="skills"
+                  value="{{ form_data.get('skills', '') }}"
+                  class="form-control" placeholder="e.g. SQL, Python, Data Science">
+              </div>
+
+              <div class="col-md-6">
+                <label for="languages" class="form-label small fw-semibold">Languages Known</label>
+                <input type="text" id="languages" name="languages"
+                  value="{{ form_data.get('languages', '') }}"
+                  class="form-control" placeholder="e.g. Telugu, English">
+              </div>
+
+              <div class="col-md-6">
+                <label for="password" class="form-label small fw-semibold">Password *</label>
+                <div class="input-group">
+                  <input type="password" id="password" name="password" required minlength="8"
+                    class="form-control {% if errors.password %}is-invalid{% endif %}" placeholder="Min 8 chars, letters & numbers">
+                  <button class="btn btn-outline-secondary" type="button" data-toggle-password="password"><i class="bi bi-eye"></i></button>
+                  <div class="invalid-feedback">{{ errors.get('password', 'Minimum 8 characters with letters and numbers.') }}</div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="confirm_password" class="form-label small fw-semibold">Confirm Password *</label>
+                <div class="input-group">
+                  <input type="password" id="confirm_password" name="confirm_password" required minlength="8"
+                    class="form-control {% if errors.confirm_password %}is-invalid{% endif %}" placeholder="Repeat password">
+                  <button class="btn btn-outline-secondary" type="button" data-toggle-password="confirm_password"><i class="bi bi-eye"></i></button>
+                  <div class="invalid-feedback">{{ errors.get('confirm_password', 'Passwords must match.') }}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-grid mt-4">
+              <button type="submit" class="btn btn-primary btn-lg fw-semibold">Register Now</button>
+            </div>
+          </form>
+
+          <p class="text-center small text-muted mt-4 mb-0">
+            Already have a candidate account? <a href="{{ url_for('auth.login') }}" class="fw-semibold">Log in here</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Manage Jobs | Admin Portal{% endblock %}
+
+{% block content %}
+<section class="py-4 bg-white border-bottom">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <h1 class="h3 fw-bold mb-1">Manage Job Postings</h1>
+      <p class="text-muted small mb-0">Create, edit, publish/close, or delete jobs</p>
+    </div>
+    <a href="{{ url_for('admin.create_job') }}" class="btn btn-primary btn-sm">
+      <i class="bi bi-plus-lg me-1"></i>Add New Job
+    </a>
+  </div>
+</section>
+
+<section class="py-4">
+  <div class="container">
+    <div class="jp-card p-3 mb-4">
+      <form method="GET" action="{{ url_for('admin.jobs') }}" class="row g-2 align-items-center">
+        <div class="col-md-6">
+          <input type="text" name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="Search by title, company, or location...">
+        </div>
+        <div class="col-md-3">
+          <select name="status" class="form-select form-select-sm">
+            <option value="">All States</option>
+            <option value="active" {% if status == 'active' %}selected{% endif %}>Active Only</option>
+            <option value="closed" {% if status == 'closed' %}selected{% endif %}>Closed Only</option>
+          </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+          <button type="submit" class="btn btn-primary btn-sm flex-grow-1">Filter</button>
+          <a href="{{ url_for('admin.jobs') }}" class="btn btn-outline-secondary btn-sm">Reset</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="jp-card p-0 overflow-hidden">
+      {% if jobs %}
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light small">
+              <tr>
+                <th class="ps-4">Job Role</th>
+                <th>Type &amp; Category</th>
+                <th>Salary</th>
+                <th>Applicants</th>
+                <th>Status</th>
+                <th class="text-end pe-4">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for job in jobs %}
+                <tr>
+                  <td class="ps-4">
+                    <div class="fw-bold">{{ job.title }}</div>
+                    <div class="small text-muted">{{ job.company }} &bull; {{ job.location }}</div>
+                  </td>
+                  <td class="small">
+                    <span class="badge bg-soft-primary text-primary">{{ job.job_type }}</span>
+                    <div class="text-muted mt-1">{{ job.category }}</div>
+                  </td>
+                  <td class="small fw-semibold text-success">{{ job.salary_range }}</td>
+                  <td>
+                    <a href="{{ url_for('admin.applications', job_id=job.id) }}" class="badge bg-light text-dark border text-decoration-none">
+                      {{ job.applicant_count }} applicant{{ '' if job.applicant_count == 1 else 's' }}
+                    </a>
+                  </td>
+                  <td>
+                    {% if job.is_active %}
+                      <span class="badge bg-success-subtle text-success">Active</span>
+                    {% else %}
+                      <span class="badge bg-secondary-subtle text-secondary">Closed</span>
+                    {% endif %}
+                  </td>
+                  <td class="text-end pe-4">
+                    <div class="d-inline-flex gap-1">
+                      <a href="{{ url_for('admin.edit_job', job_id=job.id) }}" class="btn btn-outline-primary btn-sm" title="Edit">
+                        <i class="bi bi-pencil"></i>
+                      </a>
+                      <form method="POST" action="{{ url_for('admin.toggle_job', job_id=job.id) }}" class="d-inline">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn btn-outline-secondary btn-sm" title="Toggle Active/Closed">
+                          <i class="bi {{ 'bi-pause-circle' if job.is_active else 'bi-play-circle' }}"></i>
+                        </button>
+                      </form>
+                      <button type="button" class="btn btn-outline-danger btn-sm"
+                        data-bs-toggle="modal" data-bs-target="#deleteJobModal"
+                        data-job-title="{{ job.title }}"
+                        data-delete-url="{{ url_for('admin.delete_job', job_id=job.id) }}"
+                        title="Delete">
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="p-5 text-center">
+          <p class="text-muted mb-3">No jobs match your criteria.</p>
+          <a href="{{ url_for('admin.create_job') }}" class="btn btn-primary btn-sm">Create First Job</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<div class="modal fade" id="deleteJobModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5 fw-bold">Confirm Delete</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to delete <strong id="deleteJobTitle">this job</strong>? All associated applications will also be removed.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <form id="deleteJobForm" method="POST" action="">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-danger btn-sm">Delete Job</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

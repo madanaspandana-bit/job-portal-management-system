@@ -1,0 +1,183 @@
+/* Custom Styles for Job Portal Management System */
+
+:root {
+  --jp-primary: #2563eb;
+  --jp-primary-dark: #1d4ed8;
+  --jp-indigo: #4f46e5;
+  --jp-slate: #0f172a;
+  --jp-muted: #64748b;
+  --jp-bg: #f8fafc;
+  --jp-border: #e2e8f0;
+  --jp-card-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  --jp-hover-shadow: 0 12px 28px rgba(37, 99, 235, 0.12);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--jp-bg);
+  color: #1e293b;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* Navbar */
+.jp-navbar {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--jp-border);
+}
+
+.jp-brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--jp-primary), var(--jp-indigo));
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: #334155;
+  transition: color 0.15s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--jp-primary);
+}
+
+/* Hero Section */
+.jp-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #312e81 100%);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.jp-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 20%, rgba(96, 165, 250, 0.22), transparent 45%);
+  pointer-events: none;
+}
+
+.jp-hero-search {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 0.75rem;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+}
+
+/* Cards & Hover Effects */
+.jp-card {
+  background: #ffffff;
+  border: 1px solid var(--jp-border);
+  border-radius: 14px;
+  box-shadow: var(--jp-card-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.jp-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--jp-hover-shadow);
+  border-color: #bfdbfe;
+}
+
+/* KPI Dashboard Cards */
+.jp-stat-card {
+  border-radius: 14px;
+  border: 1px solid var(--jp-border);
+  background: #ffffff;
+  box-shadow: var(--jp-card-shadow);
+  padding: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.jp-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+.bg-soft-primary { background-color: #eff6ff; color: #2563eb; }
+.bg-soft-success { background-color: #ecfdf5; color: #059669; }
+.bg-soft-warning { background-color: #fffbeb; color: #d97706; }
+.bg-soft-info    { background-color: #ecfeff; color: #0891b2; }
+.bg-soft-danger  { background-color: #fef2f2; color: #dc2626; }
+.bg-soft-indigo  { background-color: #eef2ff; color: #4f46e5; }
+
+/* Skill Tags */
+.jp-skill-badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border-radius: 999px;
+  background-color: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  margin: 0.15rem 0.2rem 0.15rem 0;
+}
+
+/* Status Badges */
+.status-badge {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.status-Pending     { background-color: #fef3c7; color: #92400e; }
+.status-Reviewed    { background-color: #e0f2fe; color: #075985; }
+.status-Shortlisted { background-color: #ede9fe; color: #5b21b6; }
+.status-Interview   { background-color: #cffafe; color: #155e75; }
+.status-Accepted    { background-color: #d1fae5; color: #065f46; }
+.status-Rejected    { background-color: #fee2e2; color: #991b1b; }
+
+/* Footer */
+.jp-footer {
+  background-color: #0f172a;
+  color: #cbd5e1;
+  margin-top: auto;
+}
+
+.jp-footer a {
+  color: #93c5fd;
+  text-decoration: none;
+}
+
+.jp-footer a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Form Validation Highlights */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--jp-primary);
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+@media (max-width: 767.98px) {
+  .jp-hero-search {
+    padding: 1rem;
+  }
+}

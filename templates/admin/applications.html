@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Manage Applications | Admin Portal{% endblock %}
+
+{% block content %}
+<section class="py-4 bg-white border-bottom">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <h1 class="h3 fw-bold mb-1">Candidate Applications</h1>
+      <p class="text-muted small mb-0">Review applicant profiles, update statuses, and record recruiter feedback</p>
+    </div>
+    <span class="badge bg-soft-primary text-primary px-3 py-2">{{ applications|length }} application{{ '' if applications|length == 1 else 's' }}</span>
+  </div>
+</section>
+
+<section class="py-4">
+  <div class="container">
+    <div class="jp-card p-3 mb-4">
+      <form method="GET" action="{{ url_for('admin.applications') }}" class="row g-2 align-items-center">
+        <div class="col-md-4">
+          <input type="text" name="q" value="{{ filters.q }}" class="form-control form-control-sm" placeholder="Search candidate, skill, or job...">
+        </div>
+        <div class="col-md-3">
+          <select name="job_id" class="form-select form-select-sm">
+            <option value="">All Jobs</option>
+            {% for j in jobs_dropdown %}
+              <option value="{{ j.id }}" {% if filters.job_id == (j.id|string) %}selected{% endif %}>{{ j.title }} ({{ j.company }})</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3">
+          <select name="status" class="form-select form-select-sm">
+            <option value="">All Statuses</option>
+            {% for st in statuses %}
+              <option value="{{ st }}" {% if filters.status == st %}selected{% endif %}>{{ st }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+          <button type="submit" class="btn btn-primary btn-sm flex-grow-1">Filter</button>
+          <a href="{{ url_for('admin.applications') }}" class="btn btn-outline-secondary btn-sm">Reset</a>
+        </div>
+      </form>
+    </div>
+
+    {% if applications %}
+      <div class="d-flex flex-column gap-3">
+        {% for app in applications %}
+          <div class="jp-card p-4">
+            <div class="row g-4">
+              <div class="col-lg-7">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                  <div>
+                    <h2 class="h5 fw-bold mb-1">{{ app.candidate_name }}</h2>
+                    <div class="small text-muted">
+                      <i class="bi bi-envelope me-1"></i>{{ app.candidate_email }}
+                      {% if app.candidate_phone %}&bull; <i class="bi bi-telephone me-1"></i>{{ app.candidate_phone }}{% endif %}
+                      {% if app.candidate_location %}&bull; <i class="bi bi-geo-alt me-1"></i>{{ app.candidate_location }}{% endif %}
+                    </div>
+                  </div>
+                  <span class="status-badge status-{{ app.status }}">{{ app.status }}</span>
+                </div>
+
+                <div class="small mb-2">
+                  <strong>Applied For:</strong>
+                  <a href="{{ url_for('main.job_detail', job_id=app.job_id) }}" class="text-decoration-none fw-semibold">
+                    {{ app.job_title }}
+                  </a> ({{ app.company }})
+                </div>
+
+                {% if app.candidate_education or app.candidate_skills %}
+                  <div class="small text-muted mb-2">
+                    {% if app.candidate_education %}<div><strong>Education:</strong> {{ app.candidate_education }}</div>{% endif %}
+                    {% if app.candidate_skills %}<div><strong>Skills:</strong> {{ app.candidate_skills }}</div>{% endif %}
+                  </div>
+                {% endif %}
+
+                <div class="bg-light rounded-3 p-3 small mb-2">
+                  <div class="fw-semibold mb-1">Cover Letter</div>
+                  <div class="text-secondary">{{ app.cover_letter }}</div>
+                </div>
+
+                <div class="small text-muted d-flex flex-wrap gap-3">
+                  <span><strong>Applied:</strong> {{ app.applied_at }}</span>
+                  {% if app.expected_salary %}<span><strong>Expected:</strong> {{ app.expected_salary }}</span>{% endif %}
+                  <span><strong>Availability:</strong> {{ app.availability }}</span>
+                  {% if app.portfolio_link or app.candidate_resume %}
+                    <a href="{{ app.portfolio_link or app.candidate_resume }}" target="_blank" rel="noopener noreferrer">
+                      <i class="bi bi-box-arrow-up-right me-1"></i>View Resume/Link
+                    </a>
+                  {% endif %}
+                </div>
+              </div>
+
+              <div class="col-lg-5 border-start-lg">
+                <form method="POST" action="{{ url_for('admin.update_application_status', application_id=app.id) }}" class="bg-light rounded-3 p-3 h-100 d-flex flex-column justify-content-between">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <div>
+                    <div class="small fw-bold mb-2">Update Application Decision</div>
+                    <div class="mb-2">
+                      <label class="form-label small mb-1">Status</label>
+                      <select name="status" class="form-select form-select-sm">
+                        {% for st in statuses %}
+                          <option value="{{ st }}" {% if app.status == st %}selected{% endif %}>{{ st }}</option>
+                        {% endfor %}
+                      </select>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label small mb-1">Recruiter Notes</label>
+                      <textarea name="admin_notes" rows="3" class="form-control form-control-sm" placeholder="Feedback or interview details for the candidate...">{{ app.admin_notes or '' }}</textarea>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm w-100 fw-semibold">
+                    <i class="bi bi-check2-circle me-1"></i>Save Decision
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="jp-card p-5 text-center">
+        <i class="bi bi-folder-x display-4 text-muted mb-3"></i>
+        <h2 class="h5 fw-bold">No matching applications</h2>
+        <p class="text-muted mb-0">Applications submitted by candidates will appear here for review.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

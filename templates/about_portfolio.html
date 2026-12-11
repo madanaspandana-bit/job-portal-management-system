@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Developer Portfolio | Madana Spandana{% endblock %}
+
+{% block content %}
+<section class="jp-hero py-5">
+  <div class="container position-relative" style="z-index: 1;">
+    <div class="row align-items-center gy-4">
+      <div class="col-lg-8">
+        <span class="badge bg-primary bg-opacity-25 text-white border border-light border-opacity-25 px-3 py-2 mb-3">
+          <i class="bi bi-person-badge me-1"></i> Portfolio &amp; Resume Showcase
+        </span>
+        <h1 class="display-5 fw-bold mb-2">Madana Spandana</h1>
+        <p class="lead text-light text-opacity-75 mb-3">
+          B.Com (Computer) Graduate &bull; Aspiring Data Analyst &amp; Python Full Stack Developer
+        </p>
+        <div class="d-flex flex-wrap gap-3 small text-light">
+          <span><i class="bi bi-geo-alt me-1"></i>Hyderabad</span>
+          <span><i class="bi bi-telephone me-1"></i>9063293736</span>
+          <span><i class="bi bi-envelope me-1"></i>madanaspandana@gmail.com</span>
+        </div>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        <a href="{{ url_for('main.jobs_list') }}" class="btn btn-light fw-semibold">
+          <i class="bi bi-briefcase me-1"></i>Explore Live Job Portal
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="jp-card p-4 mb-4">
+          <h2 class="h5 fw-bold text-primary mb-2"><i class="bi bi-bullseye me-2"></i>Career Objective</h2>
+          <p class="text-secondary mb-0">
+            Motivated B.Com (Computer) graduate seeking an entry-level opportunity to begin a career
+            in technology and data-related roles. Currently developing skills in SQL and Data Science,
+            with a strong willingness to learn, adapt, and contribute in a professional environment.
+          </p>
+        </div>
+
+        <div class="jp-card p-4 mb-4">
+          <h2 class="h5 fw-bold text-primary mb-3"><i class="bi bi-laptop me-2"></i>Featured Project: Job Portal Management System</h2>
+          <p class="text-secondary small">
+            Designed and built a complete full-stack web application enabling candidates to register,
+            search and filter jobs, submit applications, and track status updates, while empowering
+            administrators to manage job postings and review applicants in a MySQL-backed workflow.
+          </p>
+          <div class="row g-3 small mt-2">
+            <div class="col-md-6">
+              <div class="border rounded-3 p-3 h-100">
+                <div class="fw-bold mb-1">Backend &amp; Security</div>
+                <p class="text-muted mb-0">Python, Flask Blueprints, PBKDF2 password hashing, CSRF protection, parameterized MySQL queries, and server-side form validation.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="border rounded-3 p-3 h-100">
+                <div class="fw-bold mb-1">Database &amp; Frontend</div>
+                <p class="text-muted mb-0">Normalized 4-table MySQL schema (<code>users</code>, <code>admins</code>, <code>jobs</code>, <code>applications</code>), HTML5, CSS3, Bootstrap 5, and JavaScript.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="jp-card p-4">
+          <h2 class="h5 fw-bold text-primary mb-3"><i class="bi bi-mortarboard me-2"></i>Education</h2>
+          <div class="d-flex flex-wrap justify-content-between align-items-center">
+            <div>
+              <h3 class="h6 fw-bold mb-1">B.Com (Computer)</h3>
+              <div class="text-muted small">SBVR Degree College</div>
+            </div>
+            <div class="text-md-end">
+              <span class="badge bg-soft-primary text-primary">2026</span>
+              <span class="badge bg-soft-success text-success">Percentage: 70%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="jp-card p-4 mb-4">
+          <h2 class="h6 fw-bold text-primary mb-3"><i class="bi bi-code-slash me-2"></i>Technical Skills</h2>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="jp-skill-badge">SQL</span>
+            <span class="jp-skill-badge">Data Science (Learning)</span>
+            <span class="jp-skill-badge">Python</span>
+            <span class="jp-skill-badge">Flask</span>
+            <span class="jp-skill-badge">MySQL</span>
+            <span class="jp-skill-badge">HTML5 &amp; CSS3</span>
+            <span class="jp-skill-badge">Bootstrap 5</span>
+            <span class="jp-skill-badge">JavaScript</span>
+            <span class="jp-skill-badge">Git &amp; GitHub</span>
+          </div>
+        </div>
+
+        <div class="jp-card p-4 mb-4">
+          <h2 class="h6 fw-bold text-primary mb-3"><i class="bi bi-translate me-2"></i>Languages</h2>
+          <ul class="list-unstyled small mb-0 d-flex flex-column gap-1">
+            <li><i class="bi bi-check2 text-success me-2"></i>Telugu</li>
+            <li><i class="bi bi-check2 text-success me-2"></i>English</li>
+          </ul>
+        </div>
+
+        <div class="jp-card p-4">
+          <h2 class="h6 fw-bold text-primary mb-3"><i class="bi bi-stars me-2"></i>Personal Strengths</h2>
+          <ul class="list-unstyled small mb-0 d-flex flex-column gap-2">
+            <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Willingness to learn</li>
+            <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Adaptability</li>
+            <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Positive attitude</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

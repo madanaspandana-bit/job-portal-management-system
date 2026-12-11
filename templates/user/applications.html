@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}My Applications | CareerBridge{% endblock %}
+
+{% block content %}
+<section class="py-4 bg-white border-bottom">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <h1 class="h3 fw-bold mb-1">My Job Applications</h1>
+      <p class="text-muted small mb-0">Track the review status and recruiter feedback for all your applications</p>
+    </div>
+    <form method="GET" action="{{ url_for('user.applications') }}" class="d-flex gap-2">
+      <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+        <option value="">All Statuses</option>
+        {% for st in statuses %}
+          <option value="{{ st }}" {% if status_filter == st %}selected{% endif %}>{{ st }}</option>
+        {% endfor %}
+      </select>
+    </form>
+  </div>
+</section>
+
+<section class="py-4">
+  <div class="container">
+    {% if applications %}
+      <div class="row g-3">
+        {% for app in applications %}
+          <div class="col-12">
+            <div class="jp-card p-4">
+              <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                  <h2 class="h5 fw-bold mb-1">
+                    <a href="{{ url_for('main.job_detail', job_id=app.job_id) }}" class="text-decoration-none text-dark">
+                      {{ app.job_title }}
+                    </a>
+                  </h2>
+                  <div class="small text-muted">
+                    {{ app.company }} &bull; {{ app.location }} &bull; {{ app.job_type }} &bull; {{ app.salary_range }}
+                  </div>
+                </div>
+                <span class="status-badge status-{{ app.status }}">{{ app.status }}</span>
+              </div>
+
+              <p class="small text-secondary mb-2">{{ app.cover_letter }}</p>
+
+              <div class="d-flex flex-wrap justify-content-between align-items-center small text-muted pt-2 border-top gap-2">
+                <div>
+                  <span><strong>Applied:</strong> {{ app.applied_at }}</span>
+                  {% if app.expected_salary %}
+                    &bull; <span><strong>Expected Salary:</strong> {{ app.expected_salary }}</span>
+                  {% endif %}
+                  &bull; <span><strong>Availability:</strong> {{ app.availability }}</span>
+                </div>
+                <a href="{{ url_for('main.job_detail', job_id=app.job_id) }}" class="btn btn-outline-primary btn-sm">Job Details</a>
+              </div>
+
+              {% if app.admin_notes %}
+                <div class="alert alert-light border mt-3 mb-0 small">
+                  <strong><i class="bi bi-chat-left-text me-1 text-primary"></i>Recruiter Feedback:</strong> {{ app.admin_notes }}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="jp-card p-5 text-center">
+        <i class="bi bi-inbox display-4 text-muted mb-3"></i>
+        <h2 class="h5 fw-bold">No applications found</h2>
+        <p class="text-muted mb-3">Explore available openings and submit your first application.</p>
+        <a href="{{ url_for('main.jobs_list') }}" class="btn btn-primary">Browse Jobs</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

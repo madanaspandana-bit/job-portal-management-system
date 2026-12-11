@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Access Denied | CareerBridge{% endblock %}
+{% block content %}
+<section class="py-5 text-center">
+  <div class="container py-5">
+    <div class="display-3 fw-bold text-danger mb-2">403</div>
+    <h1 class="h3 fw-bold mb-2">Access Forbidden</h1>
+    <p class="text-muted mb-4">Your session token expired or you do not have permission to perform this action.</p>
+    <a href="{{ url_for('main.home') }}" class="btn btn-primary">Return Home</a>
+  </div>
+</section>
+{% endblock %}
